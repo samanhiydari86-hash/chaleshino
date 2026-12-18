@@ -1,0 +1,9 @@
+{
+  "name": "chaleshino-mvp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Persian casual games mini-app starter for Eitaa",
+  "main": "server.js",
+  "scripts": {"start": "node server.js"},
+  "dependencies": {"express": "^4.21.2", "socket.io": "^4.8.1"}
+}
