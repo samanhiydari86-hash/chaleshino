@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171827"><title>چالشینو</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/socket.io/socket.io.js"></script>
+<script src="https://developer.eitaa.com/eitaa-web-app.js"></script>
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <div><h1>🎮 چالشینو</h1><p>بازی کن، فکر کن، برنده شو!</p></div>
+  <div class="wallet">🪙 <b id="coins">100</b><br>⭐ <b id="points">0</b></div>
+</header>
+<nav>
+<button data-page="home" class="active">خانه</button><button data-page="games">بازی‌ها</button>
+<button data-page="friends">دوستان</button><button data-page="rank">رتبه‌ها</button><button data-page="profile">پروفایل</button>
+</nav>
+<main>
+<section id="home" class="page">
+ <article class="card hero"><h2>به چالشینو خوش اومدی!</h2><p>با دوستانت رقابت کن و امتیاز جمع کن.</p>
+ <button class="primary" data-open="games">شروع بازی</button> <button data-open="friends">دعوت دوستان 👥</button></article>
+ <article class="card"><h3>🔥 بازی‌های محبوب</h3><div class="tiles">
+ <button data-game="quiz">🧠 اطلاعات عمومی</button><button data-game="tic">⭕ دوز</button>
+ <button data-game="word">🔤 حدس کلمه</button><button data-game="dice">🎲 تاس</button>
+ </div></article>
+ <article class="ad"><small>تبلیغ</small><h3>جایگاه حامیان چالشینو</h3><p>تبلیغات مناسب سن کاربران، با برچسب مشخص.</p></article>
+</section>
+<section id="games" class="page hidden">
+ <h2>🎯 بازی‌ها</h2><div class="tiles" id="gameList"></div>
+ <div id="gameArea" class="card" aria-live="polite">یک بازی انتخاب کن.</div>
+</section>
+<section id="friends" class="page hidden">
+ <h2>👥 دعوت دوستان و اتاق آنلاین</h2>
+ <article class="card"><label>نام نمایشی شما<input id="nickname" maxlength="18" value="بازیکن"></label>
+ <label>نام اتاق<input id="roomName" maxlength="32" value="اتاق دوستان"></label>
+ <button class="primary" id="createRoom">ساخت اتاق خصوصی</button>
+ <p id="roomStatus" class="note">برای ساخت اتاق باید سرور اجرا شده باشد.</p>
+ <div id="inviteBox" class="hidden"><p>کد دعوت: <b id="roomCode"></b></p><button id="copyInvite">کپی لینک دعوت</button></div>
+ </article>
+ <article class="card"><h3>بازیکنان حاضر</h3><ul id="players"><li class="note">هنوز به اتاقی وصل نیستی.</li></ul></article>
+ <article class="card"><h3>واکنش‌ها</h3><div class="reactions"><button data-reaction="😂">😂</button><button data-reaction="❤️">❤️</button><button data-reaction="🔥">🔥</button><button data-reaction="👏">👏</button><button data-reaction="😮">😮</button></div><p id="reactionStatus" class="note">فقط واکنش تصویری؛ بدون چت متنی.</p></article>
+</section>
+<section id="rank" class="page hidden"><h2>🏆 رتبه‌بندی</h2><article class="card"><p>🥇 آرین — ۱۲۵۰</p><p>🥈 سارا — ۹۸۰</p><p>🥉 نیما — ۷۶۰</p><hr><p>⭐ شما — <b id="myRank">0</b></p><small class="note">رتبه‌های نمونه؛ رتبه‌بندی دائمی در نسخه بعدی به پایگاه داده نیاز دارد.</small></article></section>
+<section id="profile" class="page hidden"><h2>👤 پروفایل</h2><article class="card center"><div class="avatar">🧑‍🚀</div><h3 id="profileName">بازیکن چالشینو</h3><p>سطح: <b id="level">تازه‌کار</b></p><p>🪙 <span id="profileCoins">100</span> | ⭐ <span id="profilePoints">0</span></p></article></section>
+</main>
+<footer>نسخه MVP چالشینو • بدون چت متنی • دارایی‌ها صرفاً مجازی‌اند.</footer>
+</div>
+<script src="/app.js"></script>
+</body></html>
